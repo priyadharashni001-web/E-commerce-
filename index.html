@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiranex Store | E-Commerce Web App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Thiranex<span>Store</span></div>
+    <nav class="nav-links">
+      <button class="nav-btn active" onclick="showSection('store')">Store</button>
+      <button class="nav-btn" onclick="showSection('orders')">My Orders</button>
+      <button class="nav-btn admin-only hidden" id="adminNavBtn" onclick="showSection('admin')">Admin Panel</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
+      <button class="auth-btn" id="authBtn" onclick="openLoginModal()">Login (User)</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- Storefront Section -->
+    <section id="storeSection" class="page-section">
+      <div class="section-header">
+        <h2>Product Catalog</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search products..." oninput="renderProducts()" />
+          <select id="categoryFilter" onchange="renderProducts()">
+            <option value="All">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Fashion">Fashion</option>
+          </select>
+        </div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <!-- Order Tracking Section -->
+    <section id="ordersSection" class="page-section hidden">
+      <div class="section-header">
+        <h2>Order Tracking</h2>
+        <p class="subtitle">Track your placed orders in real time</p>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+
+    <!-- Admin Dashboard Section -->
+    <section id="adminSection" class="page-section hidden">
+      <div class="section-header">
+        <h2>Admin Dashboard - Product & Order Management</h2>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Add Product Form -->
+        <div class="card">
+          <h3>Add New Product</h3>
+          <form id="addProductForm" onsubmit="handleAddProduct(event)">
+            <input type="text" id="prodName" placeholder="Product Name" required />
+            <input type="number" id="prodPrice" placeholder="Price (₹)" required />
+            <select id="prodCategory" required>
+              <option value="Electronics">Electronics</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Fashion">Fashion</option>
+            </select>
+            <input type="number" id="prodStock" placeholder="Stock Quantity" required />
+            <input type="url" id="prodImage" placeholder="Image URL (optional)" />
+            <button type="submit" class="primary-btn">Add Product</button>
+          </form>
+        </div>
+
+        <!-- Manage Products -->
+        <div class="card">
+          <h3>Manage Inventory</h3>
+          <div id="adminProductList" class="admin-list"></div>
+        </div>
+      </div>
+
+      <!-- Manage Customer Orders -->
+      <div class="card mt-20">
+        <h3>Manage Customer Orders</h3>
+        <div id="adminOrderList" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer / Modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Your Shopping Cart</h3>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Total Amount:</span>
+          <strong>₹<span id="cartTotal">0</span></strong>
+        </div>
+        <input type="text" id="shippingAddress" placeholder="Enter Delivery Address..." />
+        <button class="primary-btn full-width" onclick="checkout()">Place Order (Checkout)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Role Switch Modal -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <h3>User Login & Role Access</h3>
+        <button class="close-btn" onclick="closeLoginModal()">×</button>
+      </div>
+      <form onsubmit="handleLogin(event)">
+        <label>Select Role:</label>
+        <select id="loginRole">
+          <option value="user">Customer (User)</option>
+          <option value="admin">Store Manager (Admin)</option>
+        </select>
+        <input type="text" id="loginUsername" placeholder="Enter your name" value="Poongavanam" required />
+        <button type="submit" class="primary-btn full-width">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
